@@ -1,132 +1,443 @@
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+   Aplicadas a todos os elementos da página
+========================================= */
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin: 0;                 /* Remove margens padrão */
+    padding: 0;                /* Remove espaçamentos internos padrão */
+    box-sizing: border-box;    /* Inclui bordas e padding no tamanho total */
 }
 
+/* Configurações principais da página */
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: hwb(0 66% 34%);
+    font-family: Arial, Helvetica, sans-serif; /* Fonte padrão */
+    background: hwb(0 66% 34%);                /* Cor de fundo */
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: flex;             /* Ativa o Flexbox */
+    justify-content: center;   /* Centraliza horizontalmente */
+    align-items: center;       /* Centraliza verticalmente */
 
-    width: 100vw;
-    height: 100vh;
+    width: 100vw;              /* Ocupa toda a largura da janela */
+    height: 100vh;             /* Ocupa toda a altura da janela */
 }
 
-/* CARTÃO PRINCIPAL */
+
+/* =========================================
+   CARTÃO PRINCIPAL
+   Usado nas telas de login e cadastro
+========================================= */
+
 .container {
-    width: 40vw;
-    height: 40vh;
+    width: 40vw;               /* Largura do cartão */
+    height: 40vh;              /* Altura do cartão */
 
-    background-color: #f1f4f9;
-    border-radius: 1cqw;
-    overflow: hidden;
+    background-color: #f1f4f9; /* Cor de fundo */
+    border-radius: 1cqw;        /* Arredondamento dos cantos */
+    overflow: hidden;           /* Esconde conteúdo que ultrapassa o cartão */
 
-    container-type: size;
+    container-type: size;      /* Permite usar unidades relativas ao container */
 }
 
-/* CABEÇALHO */
+
+/* =========================================
+   CABEÇALHO
+   Título das telas de login e cadastro
+========================================= */
+
 .header {
-    width: 100%;
-    height: 19%;
+    width: 100%;               /* Ocupa toda a largura do cartão */
+    height: 19%;                /* Altura do cabeçalho */
 
-    background-color: #173653;
+    background-color: #173653;  /* Fundo azul-escuro */
+    color: #ffffff;             /* Texto branco */
+
+    display: flex;              /* Ativa o Flexbox */
+    align-items: center;        /* Centraliza o texto verticalmente */
+
+    padding-left: 3.7cqw;       /* Espaçamento à esquerda */
+
+    font-size: 3.5cqw;          /* Tamanho do texto */
+    font-weight: bold;          /* Texto em negrito */
+
+    border-radius: 1.5cqw;      /* Arredondamento dos cantos */
+}
+
+
+/* =========================================
+   CONTEÚDO DAS TELAS DE LOGIN E CADASTRO
+========================================= */
+
+/* Área que contém o título, campos e botão */
+.conteudo {
+    padding: 6.5cqh 3.7cqw 0;  /* Espaçamento interno */
+}
+
+/* Título dentro do conteúdo */
+.conteudo h3 {
+    color: #173653;             /* Cor do texto */
+    font-size: 3.4cqw;           /* Tamanho do título */
+
+    margin-bottom: 6cqh;         /* Espaço abaixo do título */
+}
+
+/* Área que agrupa os campos */
+.campos {
+    display: flex;              /* Ativa o Flexbox */
+    flex-direction: row;         /* Organiza os campos lado a lado */
+
+    gap: 2cqh;                  /* Espaço entre os campos */
+    margin-bottom: 4cqh;         /* Espaço abaixo dos campos */
+
+    width: 100%;                /* Ocupa toda a largura disponível */
+
+    color: #173653;             /* Cor do texto */
+    font-size: 3cqw;             /* Tamanho do texto */
+}
+
+/* Campos de entrada, como e-mail e senha */
+.campo {
+    width: 50%;                 /* Largura do campo */
+    height: 25px;               /* Altura do campo */
+
+    padding-left: 1.5cqw;       /* Espaçamento interno à esquerda */
+
+    font-size: 2cqw;              /* Tamanho do texto digitado */
+    font-family: Arial, Helvetica, sans-serif; /* Fonte */
+
+    color: #173653;              /* Cor do texto */
+    background-color: #ffffff;   /* Fundo branco */
+
+    border: 1px solid #cbd5e1;  /* Borda cinza-clara */
+    border-radius: 1cqw;         /* Cantos arredondados */
+
+    outline: none;               /* Remove o contorno padrão do navegador */
+}
+
+/* Aparência do campo quando selecionado */
+.campo:focus {
+    border-color: #2859a6;      /* Muda a cor da borda */
+}
+
+
+/* =========================================
+   BOTÕES
+   Estilo padrão dos botões e links em formato
+   de botão nas telas de login e cadastro
+========================================= */
+
+.botao {
+    display: flex;              /* Ativa o Flexbox */
+    align-items: center;        /* Centraliza o texto verticalmente */
+
+    width: 100%;                /* Ocupa toda a largura disponível */
+    height: 11.5cqh;             /* Altura do botão */
+
+    background-color: #2859a6;  /* Fundo azul */
+    color: #ffffff;             /* Texto branco */
+
+    border: none;                /* Remove a borda padrão */
+    border-radius: 1.5cqw;       /* Cantos arredondados */
+
+    text-align: left;            /* Alinha o texto à esquerda */
+    padding-left: 2.5cqw;        /* Espaçamento interno à esquerda */
+
+    font-size: 3.2cqw;            /* Tamanho do texto */
+    font-weight: bold;            /* Texto em negrito */
+
+    text-decoration: none;       /* Remove sublinhado de links */
+
+    cursor: pointer;             /* Mostra o cursor de clique */
+}
+
+
+/* =========================================
+   LINK PARA CRIAR CONTA
+========================================= */
+
+.criar-conta {
+    display: block;              /* Faz o link ocupar uma linha */
+
+    margin-top: 5.5cqh;          /* Espaço acima do link */
+
+    color: #173653;              /* Cor do texto */
+    font-size: 3cqw;              /* Tamanho do texto */
+
+    text-decoration: none;       /* Remove o sublinhado */
+}
+
+
+/* =========================================
+   TELA PRINCIPAL DA AGENDA
+========================================= */
+
+/* Cartão que contém toda a agenda */
+.agenda {
+    width: 60vw;                 /* Largura da agenda */
+    height: 40vh;                /* Altura da agenda */
+
+    background-color: #f1f4f9;   /* Fundo do cartão */
+    border-radius: 1cqw;          /* Cantos arredondados */
+    overflow: hidden;             /* Esconde conteúdo que ultrapassa o cartão */
+
+    container-type: size;        /* Permite usar unidades relativas ao container */
+}
+
+
+/* =========================================
+   CABEÇALHO DA AGENDA
+========================================= */
+
+.agenda-header {
+    width: 100%;                 /* Ocupa toda a largura da agenda */
+    height: 19%;                 /* Altura do cabeçalho */
+
+    background-color: #173653;   /* Fundo azul-escuro */
+    color: #ffffff;              /* Texto branco */
+
+    display: flex;               /* Ativa o Flexbox */
+    justify-content: space-between; /* Separa os elementos nas extremidades */
+    align-items: center;         /* Centraliza verticalmente */
+
+    padding: 0 3.7cqw;           /* Espaçamento nas laterais */
+
+    font-size: 2.5cqw;            /* Tamanho do texto */
+    font-weight: bold;            /* Texto em negrito */
+
+    border-radius: 1.5cqw;        /* Cantos arredondados */
+}
+
+
+/* =========================================
+   BOTÃO SAIR
+========================================= */
+
+.sair {
+    color: #ffffff;              /* Texto branco */
+    text-decoration: none;       /* Remove o sublinhado */
+
+    font-size: 2.5cqw;            /* Tamanho do texto */
+    font-weight: normal;          /* Peso normal da fonte */
+}
+
+
+/* =========================================
+   CONTEÚDO DA AGENDA
+   Área que contém o formulário e a lista
+   de tarefas
+========================================= */
+
+.agenda-conteudo {
+    display: flex;               /* Ativa o Flexbox */
+    flex-direction: row;         /* Coloca os painéis lado a lado */
+
+    gap: 2cqw;                   /* Espaço entre os painéis */
+
+    width: 100%;                 /* Ocupa toda a largura da agenda */
+    height: 81%;                 /* Altura da área de conteúdo */
+
+    padding: 6cqh 2.3cqw;         /* Espaçamento interno */
+}
+
+
+/* =========================================
+   PAINÉIS BRANCOS
+   Formulário de nova tarefa e lista de tarefas
+========================================= */
+
+.nova-tarefa,
+.minhas-tarefas {
+    width: 50%;                  /* Cada painel ocupa metade da área */
+    height: 100%;                /* Ocupa toda a altura disponível */
+
+    background-color: #ffffff;   /* Fundo branco */
+
+    border-radius: 1.5cqw;        /* Cantos arredondados */
+
+    padding: 2cqw;                /* Espaçamento interno */
+
+    overflow-y: auto;             /* Permite rolagem vertical se necessário */
+}
+
+
+/* =========================================
+   TÍTULOS DOS PAINÉIS
+========================================= */
+
+.nova-tarefa h3,
+.minhas-tarefas h3 {
+    color: #173653;              /* Cor do título */
+
+    font-size: 2cqw;               /* Tamanho do título */
+
+    margin-bottom: 3cqh;           /* Espaço abaixo do título */
+}
+
+
+/* =========================================
+   CAMPOS DO FORMULÁRIO DE NOVA TAREFA
+========================================= */
+
+.nova-tarefa .campo {
+    display: block;              /* Cada campo fica em sua própria linha */
+
+    width: 100%;                 /* Ocupa toda a largura do painel */
+    height: 8cqh;                 /* Altura do campo */
+
+    border-radius: 0.7cqw;        /* Cantos arredondados */
+
+    padding: 0 1.5cqw;            /* Espaçamento interno */
+
+    margin-bottom: 1.5cqh;         /* Espaço abaixo do campo */
+
+    font-size: 1.4cqw;              /* Tamanho do texto */
+}
+
+
+/* Campo de descrição da tarefa */
+.nova-tarefa .descricao {
+    height: 12cqh;                /* Altura maior para a descrição */
+
+    padding: 1.5cqw;              /* Espaçamento interno */
+
+    resize: none;                  /* Impede redimensionamento manual */
+}
+
+
+/* Efeito nos campos do formulário quando selecionados */
+.nova-tarefa .campo:focus {
+    border-color: #2859a6;        /* Destaca a borda em azul */
+}
+
+
+/* =========================================
+   BOTÃO SALVAR TAREFA
+========================================= */
+
+.nova-tarefa .botao {
+    width: 100%;                  /* Ocupa toda a largura do painel */
+    height: 10cqh;                 /* Altura do botão */
+
+    border-radius: 0.7cqw;         /* Cantos arredondados */
+
+    font-size: 1.7cqw;               /* Tamanho do texto */
+}
+
+
+/* =========================================
+   CARTÕES DAS TAREFAS CADASTRADAS
+========================================= */
+
+.tarefa {
+    background-color: #f1f4f9;   /* Fundo do cartão da tarefa */
+
+    padding: 2cqw;                /* Espaçamento interno */
+
+    border-radius: 1cqw;          /* Cantos arredondados */
+
+    margin-bottom: 2cqh;           /* Espaço abaixo de cada tarefa */
+}
+
+
+/* Título de cada tarefa */
+.tarefa h4 {
+    color: #173653;              /* Cor do título */
+    font-size: 2cqw;               /* Tamanho do título */
+
+    margin-bottom: 1.5cqh;         /* Espaço abaixo do título */
+}
+
+
+/* Informações da tarefa */
+.tarefa p {
+    color: #173653;              /* Cor do texto */
+    font-size: 1.6cqw;              /* Tamanho do texto */
+
+    margin-bottom: 2cqh;           /* Espaço abaixo do parágrafo */
+}
+
+
+/* =========================================
+   AÇÕES DAS TAREFAS
+   Links para editar e excluir
+========================================= */
+
+/* Área dos botões Editar e Excluir */
+.acoes {
+    display: flex;
+    flex-direction: row; /* Mantém os botões na mesma linha */
+    align-items: center;
+    flex-wrap: nowrap;   /* Impede que quebrem para outra linha */
+
+    gap: 8px;           /* Distância entre os botões */
+    margin-top: 10px;   /* Distância do conteúdo acima */
+}
+
+/* Botões Editar e Excluir */
+.acoes a {
+    display: inline-block;
+    width: auto;        /* Não ocupa toda a largura */
+    flex: 0 0 auto;     /* Mantém o tamanho do próprio botão */
+
+    padding: 4px 8px;   /* Controla o tamanho interno */
+    font-size: 12px;    /* Controla o tamanho do texto */
+
     color: #ffffff;
+    background-color: #2859a6;
+    text-decoration: none;
 
+    border-radius: 6px; /* Arredondamento dos cantos */
+}
+
+/* =========================================
+   ORGANIZAÇÃO DO FORMULÁRIO
+========================================= */
+
+.nova-tarefa {
+    display: flex;               /* Ativa o Flexbox */
+    flex-direction: column;      /* Organiza os elementos verticalmente */
+    gap: 1cqh;                    /* Espaço entre os elementos */
+}
+
+/* Área dos botões Editar e Excluir */
+.acoes {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+
+    gap: 8px;        /* Distância entre os botões */
+    margin-top: 10px; /* Distância do conteúdo acima */
+}
+
+/* Ajustes dos botões dentro dos cartões de tarefa */
+.acoes .botao {
+    width: auto;       /* Remove a largura de 100% */
+    height: auto;      /* Remove a altura grande do botão padrão */
+    flex: 0 0 auto;    /* Impede que os botões estiquem */
+
+    padding: 8px 16px; /* Tamanho interno dos botões */
+    font-size: 14px;   /* Tamanho do texto */
+    border-radius: 6px; /* Arredondamento dos cantos */
+}
+
+/* Opção de lembrete por e-mail */
+.opcao-lembrete {
     display: flex;
     align-items: center;
-
-    padding-left: 3.7cqw;
-
-    font-size: 3.5cqw;
-    font-weight: bold;
-
-    border-radius: 1.5cqw;
+    gap: 6px;              /* Distância entre a caixinha e o texto */
+    font-size: 14px;       /* Tamanho do texto */
+    margin-bottom: 12px;   /* Distância até o botão Salvar tarefa */
 }
 
-/* CONTEÚDO */
-.conteudo {
-    padding: 6.5cqh 3.7cqw 0;
+/* Botão Salvar tarefa */
+.nova-tarefa form .botao {
+    margin-top: 0;         /* Distância acima do botão */
 }
 
-/* TÍTULO */
-.conteudo h3 {
-    color: #173653;
-    font-size: 3.4cqw;
-
-    margin-bottom: 3.5cqh;
-}
-
-/* E-MAIL E SENHA */
-.campos {
-    color: #173653;
-    font-size: 3cqw;
-
-    margin-bottom: 3.5cqh;
-}
-
-/* BOTÃO */
-.botao {
-    display: block;
-
-    width: 100%;
-    height: 11.5cqh;
-
-    background-color: #2859a6;
-    color: #ffffff;
-
-    border: none;
-    border-radius: 1.5cqw;
-
-    text-align: left;
-    padding-left: 2.5cqw;
-
-    font-size: 3.2cqw;
-    font-weight: bold;
-
-    cursor: pointer;
-}
-
-/* CRIAR CONTA */
-.criar-conta {
-    display: block;
-
-    margin-top: 5.5cqh;
-
-    color: #173653;
-    font-size: 3cqw;
-
-    text-decoration: none;
-}
-
-.campos {
+/* Espaçamento entre os itens do formulário */
+.nova-tarefa form {
     display: flex;
     flex-direction: column;
-    gap: 2cqh;
-    margin-bottom: 1.5%;
-}
-
-.campo {
-    width: 100%;
-    height: 10cqh;
-
-    padding-left: 1.5cqw;
-
-    font-size: 1.6cqw;
-    font-family: Arial, Helvetica, sans-serif;
-
-    color: #173653;
-    background-color: #ffffff;
-
-    border: 1px solid #cbd5e1;
-    border-radius: 1cqw;
-
-    outline: none;
-}
-
-.campo:focus {
-    border-color: #2859a6;
+    gap: 1.5cqh; /* Distância entre cada item */
 }
