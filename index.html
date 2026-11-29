@@ -1,47 +1,68 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Define a codificação de caracteres para aceitar acentos -->
     <meta charset="UTF-8">
+
+    <!-- Ajusta a página à largura do dispositivo, incluindo celulares -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Texto exibido na aba do navegador -->
     <title>Agenda Escolar</title>
+
+    <!-- Importa o arquivo de estilos CSS -->
     <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
 
+<body>
+    <!-- Cartão principal da tela de login -->
     <div class="container">
 
+        <!-- Cabeçalho do cartão -->
         <div class="header">
             Agenda Escolar
         </div>
 
+        <!-- Área de conteúdo da tela -->
         <div class="conteudo">
 
+            <!-- Título da página -->
             <h3 class="titulo">Entrar</h3>
 
-            <div className="campos">
-                <input
-                    type="email"
-                    placeholder="E-mail"
-                    className="campo"
-                />
+            <!-- Formulário de login: envia os dados para a rota /login -->
+            <form action="/login" method="POST">
 
-                <input
-                    type="password"
-                    placeholder="Senha"
-                    className="campo"
-                />
-            </div>
+                <!-- Agrupa os campos de e-mail e senha -->
+                <div class="campos">
 
-            <button class="botao">Entrar</button>
+                    <!-- Campo para o e-mail do usuário -->
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="E-mail"
+                        class="campo"
+                        required
+                    />
 
-            <a href="#" class="criar-conta">
+                    <!-- Campo para a senha do usuário -->
+                    <input
+                        type="password"
+                        name="senha"
+                        placeholder="Senha"
+                        class="campo"
+                        required
+                    />
+                </div>
+
+                <!-- Envia os dados do formulário -->
+                <button type="submit" class="botao">Entrar</button>
+            </form>
+
+            <!-- Link para a página de criação de conta -->
+            <a href="cadastro.html" class="criar-conta">
                 Criar uma conta
             </a>
-
         </div>
-
     </div>
-
 </body>
 </html>
