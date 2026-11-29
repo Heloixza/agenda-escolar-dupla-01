@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Define a codificação de caracteres para aceitar acentos -->
+    <meta charset="UTF-8">
+
+    <!-- Ajusta a página à largura do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Agenda Escolar</title>
+
+    <!-- Importa os estilos da aplicação -->
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+    <!-- Cartão principal da agenda -->
+    <div class="container agenda">
+
+        <!-- Cabeçalho com o nome da aplicação e o link para sair -->
+        <div class="header agenda-header">
+            <span>Agenda Escolar</span>
+            <a href="/sair" class="sair">Sair</a>
+        </div>
+
+        <!-- Área principal: formulário e lista de tarefas -->
+        <div class="agenda-conteudo">
+
+            <!-- =====================================
+                 FORMULÁRIO PARA CADASTRAR UMA TAREFA
+            ====================================== -->
+            <div class="nova-tarefa">
+                <h3>Nova tarefa</h3>
+
+                <!-- Envia os dados da tarefa para a rota /tarefas -->
+                <form action="/tarefas" method="POST">
+
+                    <!-- Título da tarefa -->
+                    <input
+                        type="text"
+                        name="titulo"
+                        placeholder="Título da tarefa"
+                        class="campo"
+                        required
+                    >
+
+                    <!-- Tipo da tarefa -->
+                    <select name="tipo" class="campo" required>
+                        <option value="">Tipo de tarefa</option>
+                        <option value="Prova">Prova</option>
+                        <option value="Trabalho">Trabalho</option>
+                        <option value="Outra">Outra</option>
+                    </select>
+
+                    <!-- Data de entrega -->
+                    <input
+                        type="date"
+                        name="data_entrega"
+                        class="campo"
+                        required
+                    >
+
+                    <!-- Descrição opcional da tarefa -->
+                    <textarea
+                        name="descricao"
+                        placeholder="Descrição (opcional)"
+                        class="campo descricao"
+                    ></textarea>
+
+                    <!-- Opção para solicitar um lembrete simulado por e-mail -->
+                    <label class="opcao-lembrete">
+                        <input type="checkbox" name="lembrete" value="1">
+                        Quero um lembrete por e-mail
+                    </label>
+
+                    <!-- Envia o formulário para cadastrar a tarefa -->
+                    <button type="submit" class="botao">Salvar tarefa</button>
+                </form>
+            </div>
+
+            <!-- =====================================
+                 LISTA DE TAREFAS CADASTRADAS
+            ====================================== -->
+            <div class="minhas-tarefas">
+                <h3>Minhas tarefas</h3>
+
+                <!-- O JavaScript coloca as tarefas dentro deste elemento -->
+                <div id="lista-tarefas">
+                    <p>Carregando tarefas...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         JAVASCRIPT PARA CARREGAR E MANIPULAR TAREFAS
+    ========================================== -->
+    <script>
+        // Busca as tarefas do usuário e mostra na página.
+        async function carregarTarefas() {
+            // Elemento onde os cartões de tarefas serão exibidos.
+            const lista = document.getElementById('lista-tarefas');
+
+            try {
+                // Solicita ao servidor as tarefas do usuário conectado.
+                const resposta = await fetch('/api/tarefas');
+
+                // Se a sessão não estiver válida, volta para a tela de login.
+                if (resposta.status === 401 || resposta.redirected) {
+                    window.location.href = '/';
+                    return;
+                }
+
+                // Interrompe o processo se o servidor retornar um erro.
+                if (!resposta.ok) {
+                    throw new Error('Falha ao buscar tarefas');
+                }
+
+                // Converte a resposta do servidor para um array de tarefas.
+                const tarefas = await resposta.json();
+
+                // Limpa o conteúdo anterior da lista.
+                lista.innerHTML = '';
+
+                // Mostra uma mensagem caso não existam tarefas cadastradas.
+                if (tarefas.length === 0) {
+                    lista.textContent = 'Você ainda não tem tarefas cadastradas.';
+                    return;
+                }
+
+                // Cria um cartão para cada tarefa recebida.
+                tarefas.forEach(tarefa => {
+                    // Cartão que agrupa as informações de uma tarefa.
+                    const cartao = document.createElement('div');
+                    cartao.className = 'tarefa';
+
+                    // Título da tarefa.
+                    const titulo = document.createElement('h4');
+                    titulo.textContent = tarefa.titulo;
+
+                    // Tipo e data de entrega.
+                    const detalhes = document.createElement('p');
+                    const data = new Date(tarefa.data_entrega);
+
+                    detalhes.textContent =
+                        `${tarefa.tipo} — ${data.toLocaleDateString('pt-BR', {
+                            timeZone: 'UTC'
+                        })}`;
+
+                    // Descrição da tarefa; fica vazia se não houver descrição.
+                    const descricao = document.createElement('p');
+                    descricao.textContent = tarefa.descricao || '';
+
+                    // Elemento usado para exibir a prévia do lembrete simulado.
+                    const lembrete = document.createElement('p');
+
+                    // Exibe os dados do lembrete somente quando ele foi solicitado.
+                    if (tarefa.lembrete) {
+                        const dataLembrete = new Date(tarefa.data_entrega)
+                            .toLocaleDateString('pt-BR', {
+                                timeZone: 'UTC'
+                            });
+
+                        lembrete.textContent =
+                            `Lembrete solicitado — Destinatário: ${tarefa.email} | ` +
+                            `Tarefa: ${tarefa.titulo} | Data: ${dataLembrete}`;
+                    }
+
+                    // =====================================
+                    // BOTÃO EDITAR
+                    // =====================================
+
+                    const editar = document.createElement('button');
+                    editar.type = 'button';
+                    editar.textContent = 'Editar';
+                    editar.className = 'botao';
+
+                    // Abre perguntas para obter os novos dados da tarefa.
+                    editar.addEventListener('click', () => {
+                        const novoTitulo = prompt(
+                            'Título da tarefa:',
+                            tarefa.titulo
+                        );
+
+                        // Cancela a edição se o usuário fechar a pergunta.
+                        if (novoTitulo === null) return;
+
+                        const novoTipo = prompt(
+                            'Tipo (Prova, Trabalho ou Outra):',
+                            tarefa.tipo
+                        );
+
+                        if (novoTipo === null) return;
+
+                        const novaData = prompt(
+                            'Data (AAAA-MM-DD):',
+                            tarefa.data_entrega.slice(0, 10)
+                        );
+
+                        if (novaData === null) return;
+
+                        const novaDescricao = prompt(
+                            'Descrição:',
+                            tarefa.descricao || ''
+                        );
+
+                        if (novaDescricao === null) return;
+
+                        // Cria um formulário para enviar os dados atualizados.
+                        const form = document.createElement('form');
+                        form.method = 'POST';
+                        form.action = `/tarefas/${tarefa.id}/editar`;
+
+                        // Dados que serão enviados ao servidor.
+                        const campos = {
+                            titulo: novoTitulo,
+                            tipo: novoTipo,
+                            data_entrega: novaData,
+                            descricao: novaDescricao
+                        };
+
+                        // Cria um campo oculto para cada dado da tarefa.
+                        for (const [nome, valor] of Object.entries(campos)) {
+                            const input = document.createElement('input');
+                            input.type = 'hidden';
+                            input.name = nome;
+                            input.value = valor;
+
+                            form.appendChild(input);
+                        }
+
+                        // Adiciona o formulário à página e o envia.
+                        document.body.appendChild(form);
+                        form.submit();
+                    });
+
+                    // =====================================
+                    // BOTÃO EXCLUIR
+                    // =====================================
+
+                    const excluir = document.createElement('button');
+                    excluir.type = 'button';
+                    excluir.textContent = 'Excluir';
+                    excluir.className = 'botao';
+
+                    // Solicita confirmação antes de excluir a tarefa.
+                    excluir.addEventListener('click', () => {
+                        const confirmar = confirm(
+                            `Deseja excluir a tarefa "${tarefa.titulo}"?`
+                        );
+
+                        // Cancela a exclusão se o usuário não confirmar.
+                        if (!confirmar) return;
+
+                        // Cria um formulário para solicitar a exclusão ao servidor.
+                        const form = document.createElement('form');
+                        form.method = 'POST';
+                        form.action = `/tarefas/${tarefa.id}/excluir`;
+
+                        // Adiciona o formulário à página e o envia.
+                        document.body.appendChild(form);
+                        form.submit();
+                    });
+
+                    // Contêiner que mantém os botões lado a lado.
+                    const acoes = document.createElement('div');
+                    acoes.className = 'acoes';
+
+                    // Coloca os dois botões dentro do contêiner.
+                    acoes.append(editar, excluir);
+
+                    // Adiciona as informações e os botões ao cartão.
+                    cartao.append(
+                        titulo,
+                        detalhes,
+                        descricao,
+                        lembrete,
+                        acoes
+                    );
+
+                    // Adiciona o cartão à lista de tarefas.
+                    lista.appendChild(cartao);
+                });
+            } catch (erro) {
+                // Mostra uma mensagem caso não seja possível carregar as tarefas.
+                lista.textContent = 'Não foi possível carregar as tarefas.';
+
+                // Registra o erro no console para facilitar a identificação do problema.
+                console.error(erro);
+            }
+        }
+
+        // Executa o carregamento das tarefas quando o script é lido.
+        carregarTarefas();
+    </script>
+</body>
+</html>
