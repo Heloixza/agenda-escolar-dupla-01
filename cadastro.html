@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Define a codificação de caracteres para aceitar acentos -->
+    <meta charset="UTF-8">
+
+    <!-- Ajusta a página à largura do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Cadastro - Agenda Escolar</title>
+
+    <!-- Importa os estilos da aplicação -->
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+    <!-- Cartão principal da tela de cadastro -->
+    <div class="container">
+
+        <!-- Cabeçalho do cartão -->
+        <div class="header">
+            Agenda Escolar
+        </div>
+
+        <!-- Área de conteúdo do cadastro -->
+        <div class="conteudo">
+
+            <!-- Título da página -->
+            <h3 class="titulo">Criar conta</h3>
+
+            <!-- Formulário que envia os dados para a rota /cadastro -->
+            <form action="/cadastro" method="POST">
+
+                <!-- Agrupa os campos de cadastro -->
+                <div class="campos">
+
+                    <!-- Campo para o nome do usuário -->
+                    <input
+                        type="text"
+                        name="nome"
+                        placeholder="Nome"
+                        class="campo"
+                        required
+                    />
+
+                    <!-- Campo para o e-mail do usuário -->
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="E-mail"
+                        class="campo"
+                        required
+                    />
+
+                    <!-- Campo para a senha do usuário -->
+                    <input
+                        type="password"
+                        name="senha"
+                        placeholder="Senha"
+                        class="campo"
+                        required
+                    />
+                </div>
+
+                <!-- Envia os dados para criar a conta -->
+                <button type="submit" class="botao">
+                    Cadastrar
+                </button>
+            </form>
+
+            <!-- Link para retornar à tela de login -->
+            <a href="index.html" class="criar-conta">
+                Voltar para o login
+            </a>
+        </div>
+    </div>
+</body>
+</html>
